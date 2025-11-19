@@ -1,0 +1,101 @@
+# Basement ERV Interface / Monitor
+# Platform: LILYGO TTGO T-Relay
+# https://lilygo.cc/products/t-relay
+
+substitutions:
+  name: "basement-erv"
+  friendly_name: "Basement ERV"
+  comment: "Interface between ERV, Dampers and Furnace Fan"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/lilygo-t-relay.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  #ble: !include packages/ble.yaml
+  uptime: !include packages/uptime.yaml
+  restart: !include packages/restart_switch.yaml
+
+binary_sensor:
+  - name: Upper Damper Is Open
+    platform: gpio
+    pin: 
+      number: GPIO2
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+
+  - name: Lower Damper Is Open
+    platform: gpio
+    pin: 
+      number: GPIO4
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+
+  - name: ERV Is Running
+    platform: gpio
+    pin: 
+      number: GPIO22
+      inverted: true
+      mode:
+        input: true
+        # external pullup
+        pullup: false
+
+    filters:
+      # debouncing
+      - delayed_on_off: 100ms
+
+    on_press:
+      then:
+        - if:
+            condition:
+              switch.is_off: ignore_mode
+            then:
+              - switch.turn_on: upper_damper_switch
+              - switch.turn_on: lower_damper_switch
+              - switch.turn_on: furnace_fan_swtich
+    on_release:
+      then:
+        - if:
+            condition:
+              switch.is_off: ignore_mode
+            then:
+              - switch.turn_off: upper_damper_switch
+              - switch.turn_off: lower_damper_switch
+              - switch.turn_off: furnace_fan_swtich
+
+# Virtual Ignore Switch
+switch:
+  # Ignore Mode Switch
+  - platform: template
+    name: "ERV Ignore Mode"
+    id: ignore_mode
+    restore_mode: RESTORE_DEFAULT_OFF
+    optimistic: true
+
+  # Reboot Switch
+  #- platform: restart
+  #  name: "Reboot Device"
+  #  icon: "mdi:restart"
+
+  # K1 Relay
+  - name: Upper Damper Switch
+    id: upper_damper_switch
+    platform: gpio
+    pin: GPIO21
+  # K2 Relay
+  - name: Lower Damper Switch
+    id: lower_damper_switch
+    platform: gpio
+    pin: GPIO19
+  # K3 Relay
+  - name: Furnace Fan Switch
+    id: furnace_fan_swtich
+    platform: gpio
+    pin: GPIO18

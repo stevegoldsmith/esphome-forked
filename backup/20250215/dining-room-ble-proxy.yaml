@@ -1,0 +1,28 @@
+# Dining Room BLE Proxy
+# Platform: Waveshare ESP32-S3-Zero
+# https://www.waveshare.com/wiki/ESP32-S3-Zero
+
+substitutions:
+  name: "dining-room-ble-proxy"
+  friendly_name: "Dining Room BLE Proxy"
+  comment: "Dining Room S3-Zero BLE Proxy"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  webserver: !include packages/webserver.yaml
+  keys: !include packages/keys.yaml
+  wifi: !include packages/wifi.yaml
+  ble: !include packages/ble.yaml
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_BT_BLE_50_FEATURES_SUPPORTED: y
+      CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
+      CONFIG_ESP_TASK_WDT_TIMEOUT_S: "10"
+
+#status_led:
+  #pin: GPIO21

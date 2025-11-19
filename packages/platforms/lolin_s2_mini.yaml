@@ -1,0 +1,10 @@
+# Lolin S2 Mini
+# https://www.wemos.cc/en/latest/s2/s2_mini.html
+
+esp32:
+  board: lolin_s2_mini
+  framework:
+    type: esp-idf
+
+status_led:
+  pin: GPIO15

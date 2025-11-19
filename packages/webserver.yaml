@@ -1,0 +1,5 @@
+# Web server config - 20250215
+
+web_server:
+  port: 80
+  include_internal: true

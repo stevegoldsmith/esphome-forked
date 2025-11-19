@@ -1,0 +1,81 @@
+# Basement Hot Water Monitor / Recirculator Control
+# Platform: Lolin_S2_Mini with custom 4 port 1-wire hat
+# https://www.wemos.cc/en/latest/s2/s2_mini.html
+
+substitutions:
+  name: chtw-hot-water-1
+  friendly_name: CHTW Hot Water 1
+  comment: "CHTW 1-Wire domestic hot water monitor"
+  loglevel: "DEBUG"
+  update_interval: 3s
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/lolin_s2_mini.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  #ble: !include packages/ble.yaml
+
+one_wire:
+  # Bottom Left Runs to Valve #1
+  #- id: onewire_3
+  - id: onewire_1
+    platform: gpio
+    pin: GPIO33
+ 
+  # Top Left Runs to Valve #2
+  #- id: onewire_4
+  - id: onewire_2
+    platform: gpio
+    pin: GPIO35
+
+  # Bottom Right Runs to Valve #3
+  #- id: onewire_2
+  - id: onewire_3
+    platform: gpio
+    pin: GPIO11
+
+  # Top Right Runs to Valve #4
+  #- id: onewire_1
+  - id: onewire_4
+    platform: gpio
+    pin: GPIO9
+ 
+
+sensor:
+  # Bottom Left Port on 4way adapter. Valve #1, Kitchen
+  - platform: dallas_temp
+    #name: Bottom Left (3)
+    name: "Valve #1: Kitchen"
+    address: 0x7c00000dc53fac28
+    #one_wire_id: onewire_3
+    one_wire_id: onewire_1
+    update_interval: ${update_interval}
+
+  # Top Left Port on 4way adapter. Valve #2, Guest Bathroom
+  - platform: dallas_temp
+    #name: Top Left (4)
+    name: "Valve #2: Guest Bathroom"
+    address: 0x7a00000dc5dbcc28
+    #one_wire_id: onewire_4
+    one_wire_id: onewire_2
+    update_interval: ${update_interval}
+
+  # Bottom Right Port on 4way adapter. Valve #3, Master Bathroom
+  - platform: dallas_temp
+    #name: Bottom Right (2)
+    name: "Valve #3: Master Bathroom"
+    address: 0x8e00000dc6795028
+    #one_wire_id: onewire_2
+    one_wire_id: onewire_3
+    update_interval: ${update_interval}
+
+  # Top Right Port on 4way adapter. Valve #4, Art Room Bathroom
+  - platform: dallas_temp
+    #name: Top Right (1)
+    name: "Valve #4: Art Room Bathroom"
+    address: 0x7000000dc7050e28
+    #one_wire_id: onewire_1
+    one_wire_id: onewire_4
+    update_interval: ${update_interval}

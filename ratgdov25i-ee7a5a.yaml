@@ -1,0 +1,20 @@
+# ratgdo Barn Garage Door Left
+# Platform: ratgdo v2.5i ESP-12F
+# https://ratcloud.llc/products/ratgdo-v2-5i-kit
+# includes https://github.com/RATGDO/esphome-ratgdo/blob/main/static/v25iboard_secplusv1.yaml
+
+substitutions:
+  name: "ratgdov25i-ee7a5a"
+  friendly_name: "Barn Garage Door Left"
+  comment: "ratgdo Barn Garage Door Left ee7a5a"
+  loglevel: "DEBUG"
+
+packages:
+  ratgdo.esphome: github://ratgdo/esphome-ratgdo/v25iboard_secplusv1.yaml@main
+  common: !include packages/common.yaml
+  apiota: !include packages/apiota_noid.yaml
+  wifi: !include packages/wifi.yaml
+
+#wifi:
+#  use_address: ratgdov25i-ee7a5a.local
+#  use_address: 172.19.39.162

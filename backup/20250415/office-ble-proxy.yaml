@@ -1,0 +1,19 @@
+# Office BLE Proxy
+# Platform: LilyGO T-Internet-POE
+# https://lilygo.cc/products/t-internet-poe
+
+substitutions:
+  name: "office-ble-proxy"
+  friendly_name: "Office BLE Proxy"
+  comment: "Office BLE Proxy"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/lilygo-t-internet-poe.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  #wifi: !include packages/wifi.yaml
+  ble: !include packages/ble.yaml
+  uptime: !include packages/uptime.yaml
+  restart: !include packages/restart_switch.yaml

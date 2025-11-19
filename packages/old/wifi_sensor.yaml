@@ -1,0 +1,42 @@
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal dB"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: "diagnostic"
+
+  - platform: copy
+    name: "WiFi Signal Percent"
+    source_id: wifi_signal_db
+    unit_of_measurement: "%"
+    device_class: ""
+    entity_category: "diagnostic"
+    filters:
+      - lambda: return min(max(2.0 * (x + 100.0), 0.0), 100.0);
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "Device IP"
+    ssid:
+      name: "Connected SSID"
+    bssid:
+      name: "Connected BSSID"
+    mac_address:
+      name: "MAC Address"
+
+  - platform: template
+    name: "WiFi Signal Quality"
+    lambda: |-
+      if (id(wifi_signal_db).state > -60) {
+        return {"Excellent"};
+      } else if (id(wifi_signal_db).state > -70) {
+        return {"Good"};
+      } else if (id(wifi_signal_db).state > -80) {
+        return {"Fair"};
+      } else {
+        return {"Poor"};
+      }
+    update_interval: 60s
+    entity_category: "diagnostic"
+

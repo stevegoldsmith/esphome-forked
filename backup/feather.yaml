@@ -1,0 +1,92 @@
+substitutions:
+  name: "feather-s2-bme280"
+  friendly_name: "feather"
+  comment: "Feather test"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  #platform: !include packages/platforms/lilygo-t-relay.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  portal: !include packages/captive_portal.yaml
+  #ble: !include packages/ble.yaml
+
+esphome:
+  name: feather-s2-bme280
+  platformio_options:
+
+    # wipe any auto USB flags…
+    build_unflags:
+      - -DARDUINO_USB_CDC_ON_BOOT
+      - -DARDUINO_USB_MODE
+  
+    # …and force USB-CDC ON so the Mac sees a serial port
+    build_flags:
+      - -DARDUINO_USB_MODE=1
+      - -DARDUINO_USB_CDC_ON_BOOT=1
+
+  on_boot:
+    priority: 900
+    then:
+      # GPIO13
+      - logger.log: "GPIO13 HIGH"
+      - output.turn_on: test13   # drives pin HIGH
+      - delay: 1s
+      - logger.log: "GPIO13 LOW"
+      - output.turn_off: test13  # drives pin LOW
+      - delay: 1s
+
+      # GPIO21
+      - logger.log: "GPIO21 HIGH"
+      - output.turn_on: test21
+      - delay: 1s
+      - logger.log: "GPIO21 LOW"
+      - output.turn_off: test21
+      - delay: 1s
+
+      # GPIO33
+      - logger.log: "GPIO33 HIGH"
+      - output.turn_on: test33
+      - delay: 1s
+      - logger.log: "GPIO33 LOW"
+      - output.turn_off: test33
+      - delay: 1s
+
+      # GPIO45 (strap pin; safe for a quick blink only)
+      - logger.log: "GPIO45 HIGH"
+      - output.turn_on: test45
+      - delay: 1s
+      - logger.log: "GPIO45 LOW"
+      - output.turn_off: test45
+      - delay: 1s
+
+
+
+esp32:
+  board: adafruit_feather_esp32s2
+  framework:
+    type: arduino
+
+
+# Force USB-CDC logging so you get console output over the USB cable
+logger:
+  #level: ${loglevel}
+  baud_rate: 0          # USB CDC on ESP32-S2
+
+
+# One output per pin (no duplicates, no inversion)
+output:
+  - platform: gpio
+    id: test13
+    pin: GPIO13
+  - platform: gpio
+    id: test21
+    pin: GPIO21
+  - platform: gpio
+    id: test33
+    pin: GPIO33
+  - platform: gpio
+    id: test45
+    pin: GPIO45

@@ -1,0 +1,66 @@
+# Basement Hot Water Monitor / Recirculator Control
+# Platform: Lolin_S2_Mini with custom 4 port 1-wire hat
+# https://www.wemos.cc/en/latest/s2/s2_mini.html
+
+substitutions:
+  name: chtw-hot-water-1
+  friendly_name: CHTW Hot Water 1
+  comment: "CHTW 1-Wire domestic hot water monitor"
+  loglevel: "DEBUG"
+  update_interval: 3s
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/lolin_s2_mini.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  #ble: !include packages/ble.yaml
+  uptime: !include packages/uptime.yaml
+  restart: !include packages/restart_switch.yaml
+
+one_wire:
+  # Top Right
+  - id: onewire_1
+    platform: gpio
+    pin: GPIO9
+ 
+  # Bottom Right
+  - id: onewire_2
+    platform: gpio
+    pin: GPIO11
+ 
+  # Bottom Left
+  - id: onewire_3
+    platform: gpio
+    pin: GPIO33
+ 
+  # Top Left
+  - id: onewire_4
+    platform: gpio
+    pin: GPIO35
+
+sensor:
+  - platform: dallas_temp
+    name: Top Right (1)
+    address: 0x7000000dc7050e28
+    one_wire_id: onewire_1
+    update_interval: ${update_interval}
+
+  - platform: dallas_temp
+    name: Bottom Right (2)
+    address: 0x8e00000dc6795028
+    one_wire_id: onewire_2
+    update_interval: ${update_interval}
+
+  - platform: dallas_temp
+    name: Bottom Left (3)
+    address: 0x7c00000dc53fac28
+    one_wire_id: onewire_3
+    update_interval: ${update_interval}
+
+  - platform: dallas_temp
+    name: Top Left (4)
+    address: 0x7a00000dc5dbcc28
+    one_wire_id: onewire_4
+    update_interval: ${update_interval}

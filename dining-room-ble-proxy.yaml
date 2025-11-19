@@ -1,0 +1,17 @@
+# Dining Room BLE Proxy
+# Platform: Waveshare ESP32-S3-Zero
+# https://www.waveshare.com/wiki/ESP32-S3-Zero
+
+substitutions:
+  name: "dining-room-ble-proxy"
+  friendly_name: "Dining Room BLE Proxy"
+  comment: "Dining Room S3-Zero BLE Proxy"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/esp32-s3-zero.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  ble: !include packages/ble.yaml

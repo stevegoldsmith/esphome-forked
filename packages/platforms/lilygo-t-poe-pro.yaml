@@ -1,0 +1,44 @@
+# Platform: LILYGO T-POE Pro 
+# https://lilygo.cc/products/t-poe-pro
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  #clk_mode: GPIO0_OUT
+  clk:
+    pin: GPIO00
+    mode: CLK_OUT
+  phy_addr: 0
+  power_pin: GPIO12
+  use_address: well-pump-controller.local
+
+# UART configuration
+uart:
+  id: mod_bus
+  tx_pin: GPIO33
+  rx_pin: GPIO32
+  baud_rate: 19200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+modbus:
+  id: modbus1
+
+modbus_controller:
+  - id: modctrl1
+    address: 0x1
+    modbus_id: modbus1
+    setup_priority: -10
+    update_interval: 3s
+  - id: modctrl2
+    address: 0x2
+    modbus_id: modbus1
+    setup_priority: -10
+    update_interval: 3s

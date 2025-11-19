@@ -1,0 +1,23 @@
+# ratgdo Garage Door Right
+# Platform: ratgdo32
+# https://ratcloud.llc/products/ratgdo32
+# includes https://github.com/ratgdo/esphome-ratgdo/blob/main/static/v32board.yaml
+
+substitutions:
+  name: ratgdov32-4bb7bc
+  friendly_name: Michelle Garage Door
+  comment: "Michelle Garage Door ratgdo 4bb7bc"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  apiota: !include packages/apiota_noid.yaml
+  #logger: !include packages/logger.yaml
+  wifi: !include packages/wifi.yaml
+  uptime: !include packages/uptime.yaml
+  restart: !include packages/restart_switch.yaml
+  ratgdo.esphome: github://ratgdo/esphome-ratgdo/v32board.yaml@main
+
+wifi:
+  use_address: ratgdo32-4bb7c.local
+  #use_address: 172.19.39.11

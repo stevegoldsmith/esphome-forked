@@ -1,0 +1,31 @@
+# Basement Mechanical Room BLE Proxy
+# Platform: LilyGO T-Internet-POE
+# https://lilygo.cc/products/t-internet-poe
+
+substitutions:
+  name: "basement-ble-proxy"
+  friendly_name: "Basement BLE Proxy"
+  comment: "BLE Proxy and RadonEye"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/lilygo-t-internet-poe.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  #wifi: !include packages/wifi.yaml
+  ble: !include packages/ble.yaml
+  
+#ethernet:
+#  use_address: ble-proxy-0c7838.local
+
+radon_eye_ble:
+  
+#airthings_ble:
+
+#ble_client:
+#  - mac_address: FC:A8:9B:EF:18:54
+#    id: GymWavePlus
+#
+#  - mac_address: F4:60:77:76:8B:1D
+#    id: GymMini

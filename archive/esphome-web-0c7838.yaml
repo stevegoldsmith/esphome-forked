@@ -1,0 +1,12 @@
+substitutions:
+  name: esphome-web-0c7838
+  friendly_name: ESPHome Web 0c7838
+packages:
+  esphome.web: github://esphome/bluetooth-proxies/lilygo-t-eth-poe.yaml@main
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+api:
+  encryption:
+    key: jLHUVFq7yQfAekvKdyu+RjtMpvckUXZojrurr/03ZlE=

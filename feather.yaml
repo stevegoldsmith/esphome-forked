@@ -1,0 +1,90 @@
+substitutions:
+  name: "feather-s2-bme280"
+  friendly_name: "feather"
+  comment: "Feather test"
+  uptime_interval: 600s
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  #platform: !include packages/platforms/lilygo-t-relay.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  portal: !include packages/captive_portal.yaml
+  #ble: !include packages/ble.yaml
+
+esphome:
+  name: feather-s2-bme280
+
+  # Keep the USB-CDC tweaks you had
+  platformio_options:
+    build_unflags:
+      - -DARDUINO_USB_CDC_ON_BOOT
+      - -DARDUINO_USB_MODE
+    build_flags:
+      - -DARDUINO_USB_MODE=1
+      - -DARDUINO_USB_CDC_ON_BOOT=1
+
+  # As soon as we can, make sure I2C power is on
+  # i think this is redundant
+  #on_boot:
+  #  priority: 800
+  #  then:
+  #    - switch.turn_on: i2c_power
+
+esp32:
+  board: adafruit_feather_esp32s2
+  framework:
+    type: arduino
+
+# i think this is redundant also
+#logger:
+#  level: ${loglevel}
+#  baud_rate: 0    # USB CDC 0 (might want to be 115200?)
+
+
+# --- I2C BUS (BME280 + battery gauge) ---
+i2c:
+  id: bus_a
+  sda: 3          # GPIO3  (SDA)
+  scl: 4          # GPIO4  (SCL)
+  scan: true
+  frequency: 400kHz
+  setup_priority: 700
+
+sensor:
+  - platform: bme280_i2c
+    i2c_id: bus_a
+    address: 0x77
+    temperature:
+      name: "${friendly_name} Temperature"
+      id: feather_temp
+    pressure:
+      name: "${friendly_name} Pressure"
+      id: feather_pressure
+    humidity:
+      name: "${friendly_name} Humidity"
+      id: feather_humidity
+    update_interval: 600s
+
+  - platform: lc709203f
+    i2c_id: bus_a
+    size: 2000          # mAh; adjust if needed
+    voltage: 3.7
+    battery_voltage:
+      name: "${friendly_name} Battery Voltage"
+    battery_level:
+      name: "${friendly_name} Battery Level"
+    update_interval: 600s
+
+# --- I2C POWER SWITCH (for STEMMA QT + onboard sensors) ---
+#maybe also redundant
+#switch:
+#  - platform: gpio
+#    id: i2c_power
+#    name: "${friendly_name} I2C Power"
+#    pin:
+#      number: 7         # GPIO7 = I2C_POWER
+#      inverted: false
+#    restore_mode: RESTORE_DEFAULT_ON

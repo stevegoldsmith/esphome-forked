@@ -1,0 +1,17 @@
+substitutions:
+  name: ratgdov32-4bb7bc
+  friendly_name: Michelle Garage Door 4bb7bc
+packages:
+  ratgdo.esphome: github://ratgdo/esphome-ratgdo/v32board.yaml@main
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+api:
+  encryption:
+    key: EcyPIG/9TcrCs7bVo77oI42WWqPGDQstmesJ5qBj3lk=
+
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

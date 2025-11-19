@@ -1,0 +1,7 @@
+wifi:
+  reboot_timeout: 60min
+
+  networks:
+    - ssid: !secret rv_wifi_ssid
+      password: !secret rv_wifi_password
+      priority: 3

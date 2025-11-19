@@ -1,0 +1,6 @@
+# generic esp32dev arduino
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino

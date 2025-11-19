@@ -1,0 +1,10 @@
+# Platform: LILYGO TTGO T-Relay
+# https://lilygo.cc/products/t-relay
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+status_led:
+    pin: GPIO25

@@ -1,0 +1,70 @@
+# Platform:
+# https://pintsize.me/store/ols/products/opengenset
+
+
+substitutions:
+  display_name: "GenMon RS232 Bridge"
+  name: "genmon-rs232-bridge"
+  friendly_name: "OpenGenSet"
+  comment: "OpenGenSet rs232 bridge for Genmon"
+  loglevel: "INFO"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/esp32dev-arduino.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  #ble: !include packages/ble.yaml
+  periodic_reboot: !include packages/periodic_reboot.yaml
+
+# Disable serial logging
+#logger:
+#  baud_rate: 0
+
+# reboot every 2 hours. fires at boot causing boot loop 20251007
+#interval:
+#  - interval: 120min
+#    then:
+#      - button.press: restart_esp
+
+#wifi:
+  #use_address: 172.19.39.39
+
+# Individual sensors
+sensor:
+  - platform: wifi_signal
+    name: "$display_name WiFi Signal Sensor"
+    update_interval: 60s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "$display_name IP Address"
+  - platform: version
+    name: "$display_name ESPHome Version"
+
+external_components:
+  - source: github://skipfire/esphome-stream-server
+    refresh: 0s
+
+uart:
+  id: uart_bus
+  baud_rate: 9600
+  tx_pin: 22
+  rx_pin: 23
+  debug:
+    direction: BOTH
+    after:
+      timeout: 100ms
+    sequence:
+      - lambda: UARTDebug::log_hex(direction, bytes, ' ');   
+
+stream_server:
+   uart_id: uart_bus
+   port: 6638
+
+binary_sensor:
+  - platform: stream_server
+    connected:
+      name: "$display_name Client Connected"

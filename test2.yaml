@@ -1,0 +1,32 @@
+esphome:
+  name: test2
+  friendly_name: test2
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "LuU0HPMI6F+GsshGHx+O66Xy4tzzfB8Nj64MCVbZfWM="
+
+ota:
+  - platform: esphome
+    password: "0154e39a8339289c0f13329d44ee454b"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Test2 Fallback Hotspot"
+    password: "VrN5RPFDxST4"
+
+captive_portal:
+    

@@ -1,0 +1,10 @@
+# generic esp32dev arduino
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP_COREDUMP_ENABLE: n
+      CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH: n
+      CONFIG_ESP_COREDUMP_ENABLE_TO_UART: n

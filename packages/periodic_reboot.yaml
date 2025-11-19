@@ -1,0 +1,25 @@
+# Script to periodically reboot node 20251007
+
+# --- start the script at boot ---
+esphome:
+  on_boot:
+    priority: -10
+    then:
+      - logger.log: "on_boot: launching periodic_reboot script…"
+      - script.execute: periodic_reboot
+
+script:
+  - id: periodic_reboot
+    mode: restart
+    then:
+      # Boot guard — never reboot within first 90 s after power-up/flash
+      - delay: 90s
+      - while:
+          condition:
+            lambda: 'return true;'
+          then:
+            - delay: 120min
+            - logger.log:
+                format: "Periodic reboot firing (uptime=%.0fs). Restarting now."
+                args: [ 'id(uptime_s).state' ]
+            - button.press: restart_esp

@@ -1,0 +1,51 @@
+# Common config for all esphome devices - 20250217. Last modified 20251118 - added default substitutions block
+
+substitutions:
+  uptime_interval: 5s
+  loglevel: INFO
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  comment: ${comment}
+  min_version: 2024.6.0
+  name_add_mac_suffix: false
+
+# Enable logging
+logger:
+  #baud_rate: 0  # disable serial uart logging
+  level: ${loglevel}
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: America/New_York
+
+# Uptime sensor in human readable form. Uptime 6d0h13s
+text_sensor:
+  - platform: uptime
+    name: Uptime
+    update_interval: ${uptime_interval}
+    id: uptime_txt
+
+# who do I think I am?
+  - platform: template
+    name: "ESPHome Internal Name"
+    lambda: |-
+      return App.get_name();
+
+# Uptime sensor in seconds. 519269 s
+# was update_interval 60s. changed to 5s 20251007
+sensor:
+  - platform: uptime
+    type: seconds
+    name: Uptime Seconds
+    update_interval: ${uptime_interval}
+    id: uptime_s
+
+# Restart Switch
+button:
+  - platform: restart
+    name: "Reboot Device"
+    icon: "mdi:restart"
+    id: restart_esp 

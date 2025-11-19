@@ -1,0 +1,98 @@
+esphome:
+  name: genmon-rs232-bridge
+  comment: "OpenGenSet rs232 bridge for Genmon"
+
+  #friendly_name: OpenGenSet
+
+substitutions:
+  display_name: GenMon RS232 Bridge
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+time:
+  - platform: sntp
+    on_time:
+      # Every 60 minutes
+      - seconds: 0
+        minutes: /60
+        then:
+          - switch.toggle: restart_esp
+
+logger:
+  # Disable serial logging
+  baud_rate: 0
+
+# Enable Home Assistant API
+api:
+  reboot_timeout: 15min
+  encryption:
+    key: "hfqEgKyp7Qk05edBrxCilRYTww8mEXMdjW3dk50GD+0="
+
+ota:
+  - platform: esphome
+    password: "f81d931936dc2e174928e7c8585ac1dc"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  use_address: 172.19.39.39
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Opengenset Fallback Hotspot"
+    password: "6yOIiI60ti3e"
+
+captive_portal:
+  
+# Individual sensors
+sensor:
+  - platform: wifi_signal
+    name: "$display_name WiFi Signal Sensor"
+    update_interval: 60s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "$display_name IP Address"
+  - platform: version
+    name: "$display_name ESPHome Version"
+
+web_server:
+  port: 80
+  include_internal: true
+  
+switch:
+  - platform: restart
+    name: "$display_name Restart"
+
+  - platform: restart
+    name: "Restart ESP32"
+    id: restart_esp
+
+external_components:
+  - source: github://skipfire/esphome-stream-server
+    refresh: 0s
+
+uart:
+  id: uart_bus
+  baud_rate: 9600
+  tx_pin: 22
+  rx_pin: 23
+  debug:
+    direction: BOTH
+    after:
+      timeout: 100ms
+    sequence:
+      - lambda: UARTDebug::log_hex(direction, bytes, ' ');   
+
+stream_server:
+   uart_id: uart_bus
+   port: 6638
+
+binary_sensor:
+  - platform: stream_server
+    connected:
+      name: "$display_name Client Connected"

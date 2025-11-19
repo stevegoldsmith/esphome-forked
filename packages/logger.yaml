@@ -1,0 +1,11 @@
+# Logger config - 20250217
+
+# Enable logging
+logger:
+  #baud_rate: 0  # disable serial uart logging
+  level: ${loglevel}
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: America/New_York

@@ -1,0 +1,13 @@
+# Enable Home Assistant API - 20250215
+
+api:
+  id: esphome_api
+  reboot_timeout: 15min
+  encryption:
+    key: !secret api-key
+
+# Allow Over-The-Air updates
+ota:
+  - platform: esphome
+    password: !secret ota-password
+    id: esphome_ota

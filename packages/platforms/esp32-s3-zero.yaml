@@ -1,0 +1,12 @@
+# Platform: Waveshare ESP32-S3-Zero
+# https://www.waveshare.com/wiki/ESP32-S3-Zero
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    sdkconfig_options: # https://github.com/agittins/bermuda/wiki/ESPHome-Configurations
+      CONFIG_BT_BLE_50_FEATURES_SUPPORTED: y
+      CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
+      CONFIG_ESP_TASK_WDT_TIMEOUT_S: "10"
+

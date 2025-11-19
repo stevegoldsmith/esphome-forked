@@ -1,0 +1,30 @@
+# ratgdo Barn Garage Door Right
+# Platform: ratgdo v2.5i ESP-12F
+# https://ratcloud.llc/products/ratgdo-v2-5i-kit
+
+substitutions:
+  name: ratgdov25i-eeb861
+  friendly_name: "Barn Garage Door Right"
+  comment: "ratgdo Barn Garage Door Right eeb861"
+  loglevel: "DEBUG"
+
+packages:
+  loger: !include packages/logger.yaml
+  wifi: !include packages/wifi.yaml
+  ratgdo.esphome: github://ratgdo/esphome-ratgdo/v25iboard_secplusv1.yaml@main
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+
+# Enable Home Assistant API
+api:
+  reboot_timeout: 15min
+  encryption:
+    key: !secret ratgdov25i-eeb861-api-key
+
+# Allow Over-The-Air updates
+ota:
+  platform: esphome
+  password: !secret ratgdov25i-eeb861-ota-password

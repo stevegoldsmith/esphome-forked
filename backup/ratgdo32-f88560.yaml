@@ -1,0 +1,35 @@
+# ratgdo Garage Door Right
+# Platform: ratgdo32
+# https://ratcloud.llc/products/ratgdo32
+
+substitutions:
+  name: "ratgdov32-f88560"
+  friendly_name: "Steve Garage Door"
+  comment: "Steve Garage Door ratgdo32 f88560"
+  loglevel: "DEBUG"
+
+packages:
+  logger: !include packages/logger.yaml
+  wifi: !include packages/wifi.yaml
+  ratgdo.esphome: github://ratgdo/esphome-ratgdo/v32board.yaml@main
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+
+# Enable Home Assistant API
+api:
+  reboot_timeout: 15min
+  encryption:
+    key: !secret ratgdo-steve-garage-door-api-key
+
+# Allow Over-The-Air updates
+ota:
+  platform: esphome
+  password: !secret ratgdo-steve-garage-door-ota-password
+
+#wifi:
+#  ssid: !secret wifi_ssid
+#  password: !secret wifi_password
+#  use_address: 172.19.39.28

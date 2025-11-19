@@ -1,0 +1,18 @@
+# use this to change ota keys
+# from https://esphome.io/components/ota/esphome
+#
+# call like this:
+# change_ota_pw: !include { file: packages/change_ota_key.yaml, vars: {oldpw: "317c9a8256e72842234a98d2741b1242", newpw: "993c453ce942b61181c9812ac111f3a0"} }
+
+
+esphome:
+  on_boot:
+    - lambda: |-
+        id(esphome_ota).set_auth_password("${newpw}");
+#       id(my_ota).set_auth_password("New password");
+
+ota:
+  - platform: esphome
+    id: !extend esphome_ota
+    password: "${oldpw}"
+#   password: "Old password"

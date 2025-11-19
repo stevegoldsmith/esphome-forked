@@ -1,0 +1,20 @@
+# Relay control and BLE support for RV
+# Platform: Shelly 1 Gen 3
+# https://us.shelly.com/products/shelly-1-gen3
+
+substitutions:
+  name: "shelly-1-g3-3"
+  friendly_name: "Shelly 1 Gen3 #3"
+  comment: "Shelly 1 Gen3 #3"
+  loglevel: "DEBUG"
+
+packages:
+  common: !include packages/common.yaml
+  platform: !include packages/platforms/shelly1-gen3.yaml
+  webserver: !include packages/webserver.yaml
+  apiota: !include packages/apiota.yaml
+  wifi: !include packages/wifi.yaml
+  rvwifi: !include packages/rv_wifi.yaml
+  #ble: !include packages/ble.yaml
+  singlecore_ble: !include packages/singlecore_ble.yaml
+  captive_portal: !include packages/captive_portal.yaml

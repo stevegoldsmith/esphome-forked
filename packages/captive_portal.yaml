@@ -1,0 +1,8 @@
+# Enable fallback hotspot (captive portal) in case wifi connection fails
+
+wifi:
+  ap:
+    ssid: "${name} captive"
+    password: !secret wifi_ap_password
+
+captive_portal:
